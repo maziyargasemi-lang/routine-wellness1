@@ -29,13 +29,10 @@ jobs:
         with:
           channel: stable
 
-      - name: Flutter version
-        run: flutter --version
-
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Build Android APK
+      - name: Build APK
         run: flutter build apk --debug
 
       - name: Upload APK

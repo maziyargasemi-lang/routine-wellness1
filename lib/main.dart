@@ -1,14 +1,16 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
   runApp(const RoutineApp());
 }
 
-const Color olive = Color(0xFF657B54);
-const Color darkOlive = Color(0xFF354936);
-const Color cream = Color(0xFFF7F5ED);
-const Color softGreen = Color(0xFFE7EDE2);
+const Color olive = Color(0xFF687D58);
+const Color darkOlive = Color(0xFF344A35);
+const Color cream = Color(0xFFF7F5EF);
+const Color softGreen = Color(0xFFE7EDE3);
+const Color lightCard = Color(0xFFFFFFFF);
 
 class RoutineApp extends StatelessWidget {
   const RoutineApp({super.key});
@@ -16,8 +18,18 @@ class RoutineApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'روتین | سبک زندگی سالم',
       debugShowCheckedModeBanner: false,
-      title: 'روتین',
+      locale: const Locale('fa'),
+      supportedLocales: const [
+        Locale('fa'),
+        Locale('en'),
+      ],
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: cream,
@@ -28,21 +40,20 @@ class RoutineApp extends StatelessWidget {
         ),
         fontFamily: 'Roboto',
       ),
-      home: const MainNavigation(),
+      home: const RoutineNavigation(),
     );
   }
 }
 
-class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
+class RoutineNavigation extends StatefulWidget {
+  const RoutineNavigation({super.key});
 
   @override
-  State<MainNavigation> createState() => _MainNavigationState();
+  State<RoutineNavigation> createState() => _RoutineNavigationState();
 }
 
-class _MainNavigationState extends State<MainNavigation> {
-  int selectedIndex = 0;
-  int glasses = 0;
+class _RoutineNavigationState extends State<RoutineNavigation> {
+  int currentIndex = 0;
 
   final List<Widget> pages = const [
     HomePage(),
@@ -52,81 +63,84 @@ class _MainNavigationState extends State<MainNavigation> {
     ProfilePage(),
   ];
 
-  final List<String> titles = [
-    'روتین',
-    'ورزش',
-    'تغذیه',
-    'عادت‌ها',
-    'پروفایل',
-  ];
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: pages[selectedIndex],
-      ),
-      bottomNavigationBar: NavigationBar(
-        backgroundColor: Colors.white,
-        indicatorColor: softGreen,
-        selectedIndex: selectedIndex,
-        onDestinationSelected: (index) {
-          setState(() => selectedIndex = index);
-        },
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'خانه',
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: SafeArea(
+          child: IndexedStack(
+            index: currentIndex,
+            children: pages,
           ),
-          NavigationDestination(
-            icon: Icon(Icons.fitness_center_outlined),
-            selectedIcon: Icon(Icons.fitness_center),
-            label: 'ورزش',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.restaurant_outlined),
-            selectedIcon: Icon(Icons.restaurant),
-            label: 'تغذیه',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.check_circle_outline),
-            selectedIcon: Icon(Icons.check_circle),
-            label: 'عادت‌ها',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'من',
-          ),
-        ],
+        ),
+        bottomNavigationBar: NavigationBar(
+          backgroundColor: Colors.white,
+          indicatorColor: softGreen,
+          selectedIndex: currentIndex,
+          onDestinationSelected: (index) {
+            setState(() {
+              currentIndex = index;
+            });
+          },
+          destinations: const [
+            NavigationDestination(
+              icon: Icon(Icons.home_outlined),
+              selectedIcon: Icon(Icons.home),
+              label: 'خانه',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.fitness_center_outlined),
+              selectedIcon: Icon(Icons.fitness_center),
+              label: 'ورزش',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.restaurant_outlined),
+              selectedIcon: Icon(Icons.restaurant),
+              label: 'تغذیه',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.check_circle_outline),
+              selectedIcon: Icon(Icons.check_circle),
+              label: 'عادت‌ها',
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.person_outline),
+              selectedIcon: Icon(Icons.person),
+              label: 'پروفایل',
+            ),
+          ],
+        ),
       ),
     );
   }
 }
+
+// ---------------- HOME ----------------
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                children: const [
                   Text(
                     'سلام، به روتین خوش اومدی 🌱',
-                    style: TextStyle(color: olive, fontSize: 14),
+                    style: TextStyle(
+                      color: olive,
+                      fontSize: 14,
+                    ),
                   ),
-                  const SizedBox(height: 6),
-                  const Text(
+                  SizedBox(height: 8),
+                  Text(
                     'امروز برای خودت وقت بذار',
                     style: TextStyle(
                       fontSize: 21,
@@ -136,151 +150,148 @@ class HomePage extends StatelessWidget {
                   ),
                 ],
               ),
-              CircleAvatar(
-                radius: 25,
-                backgroundColor: softGreen,
-                child: Icon(Icons.spa, color: darkOlive, size: 28),
+            ),
+            const CircleAvatar(
+              radius: 25,
+              backgroundColor: softGreen,
+              child: Icon(
+                Icons.spa_outlined,
+                color: darkOlive,
+                size: 28,
               ),
-            ],
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        const WelcomeCard(),
+        const SizedBox(height: 26),
+        const SectionHeader(
+          title: 'زندگی سالم از همین امروز',
+          subtitle: 'قدم‌های کوچیک',
+        ),
+        const SizedBox(height: 14),
+        const Row(
+          children: [
+            Expanded(
+              child: DashboardCard(
+                icon: Icons.fitness_center,
+                title: 'ورزش',
+                value: '۱۵ دقیقه',
+                subtitle: 'تحرک امروز',
+                color: Color(0xFFE7EDE3),
+              ),
+            ),
+            SizedBox(width: 12),
+            Expanded(
+              child: DashboardCard(
+                icon: Icons.restaurant_menu,
+                title: 'تغذیه',
+                value: '۳ وعده',
+                subtitle: 'تغذیه متعادل',
+                color: Color(0xFFF1E8D8),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        const Row(
+          children: [
+            Expanded(
+              child: DashboardCard(
+                icon: Icons.water_drop_outlined,
+                title: 'آب',
+                value: '۸ لیوان',
+                subtitle: 'هدف پیشنهادی',
+                color: Color(0xFFDCEBF0),
+              ),
+            ),
+            SizedBox(width: 12),
+            Expanded(
+              child: DashboardCard(
+                icon: Icons.bedtime_outlined,
+                title: 'خواب',
+                value: '۸ ساعت',
+                subtitle: 'استراحت کافی',
+                color: Color(0xFFECE4F1),
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 26),
+        const SectionHeader(
+          title: 'یادآوری‌های روزانه',
+          subtitle: 'مراقبت از خود',
+        ),
+        const SizedBox(height: 12),
+        const ReminderCard(
+          icon: Icons.directions_walk,
+          title: 'کمی قدم بزن',
+          subtitle: 'چند دقیقه حرکت بهت حس بهتری می‌ده.',
+        ),
+        const ReminderCard(
+          icon: Icons.water_drop_outlined,
+          title: 'آب نوشیدن رو فراموش نکن',
+          subtitle: 'در طول روز به اندازه نیاز بدنت آب بنوش.',
+        ),
+        const ReminderCard(
+          icon: Icons.nightlight_outlined,
+          title: 'به خواب خودت اهمیت بده',
+          subtitle: 'یک خواب منظم به بازیابی انرژی کمک می‌کنه.',
+        ),
+        const SizedBox(height: 20),
+        const MotivationCard(),
+      ],
+    );
+  }
+}
+
+class WelcomeCard extends StatelessWidget {
+  const WelcomeCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: darkOlive,
+        borderRadius: BorderRadius.circular(26),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'شروع یک روز بهتر',
+            style: TextStyle(
+              color: Colors.white70,
+              fontSize: 14,
+            ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 10),
+          const Text(
+            'قدم‌های کوچک،\nتغییرهای بزرگ ✨',
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 25,
+              height: 1.5,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 16),
           Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 10,
+            ),
             decoration: BoxDecoration(
-              color: darkOlive,
-              borderRadius: BorderRadius.circular(24),
+              color: Colors.white.withOpacity(0.13),
+              borderRadius: BorderRadius.circular(14),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'شروع یک روز بهتر',
-                  style: TextStyle(color: Colors.white70, fontSize: 14),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'قدم‌های کوچک،\nتغییرهای بزرگ ✨',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    height: 1.5,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 9,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.13),
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: const Text(
-                    'به خودت قول بده امروز رو بهتر بسازی',
-                    style: TextStyle(color: Colors.white, fontSize: 12),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 24),
-          const SectionTitle(title: 'برنامه امروز', subtitle: 'یک شروع ساده'),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: SummaryCard(
-                  icon: Icons.fitness_center,
-                  title: 'ورزش',
-                  value: '۱۵ دقیقه',
-                  subtitle: 'حرکت کن',
-                  color: const Color(0xFFE7EDE2),
-                ),
+            child: const Text(
+              'هر روز، یک قدم سالم‌تر',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 12,
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: SummaryCard(
-                  icon: Icons.restaurant_menu,
-                  title: 'تغذیه',
-                  value: '۳ وعده',
-                  subtitle: 'متعادل بخور',
-                  color: const Color(0xFFF1E8D8),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: SummaryCard(
-                  icon: Icons.water_drop_outlined,
-                  title: 'آب',
-                  value: '۸ لیوان',
-                  subtitle: 'هدف روزانه',
-                  color: const Color(0xFFDCEBF0),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: SummaryCard(
-                  icon: Icons.bedtime_outlined,
-                  title: 'خواب',
-                  value: '۸ ساعت',
-                  subtitle: 'استراحت کافی',
-                  color: const Color(0xFFECE4F1),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          const SectionTitle(title: 'یادآوری امروز', subtitle: 'به خودت اهمیت بده'),
-          const SizedBox(height: 12),
-          const ReminderTile(
-            icon: Icons.directions_walk,
-            title: 'کمی قدم بزن',
-            subtitle: 'حتی ۱۰ دقیقه حرکت هم مفیده',
-          ),
-          const ReminderTile(
-            icon: Icons.local_drink_outlined,
-            title: 'آب بنوش',
-            subtitle: 'در طول روز آب خوردن رو فراموش نکن',
-          ),
-          const ReminderTile(
-            icon: Icons.nightlight_outlined,
-            title: 'به موقع بخواب',
-            subtitle: 'یک خواب خوب بهت انرژی می‌ده',
-          ),
-          const SizedBox(height: 24),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: softGreen,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.favorite_outline, color: darkOlive, size: 28),
-                SizedBox(height: 10),
-                Text(
-                  'یادت باشه',
-                  style: TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
-                    color: darkOlive,
-                  ),
-                ),
-                SizedBox(height: 6),
-                Text(
-                  'لازم نیست کامل باشی؛ فقط کافیه هر روز کمی برای سلامتی خودت تلاش کنی.',
-                  style: TextStyle(color: darkOlive, height: 1.8),
-                ),
-              ],
             ),
           ),
         ],
@@ -289,11 +300,11 @@ class HomePage extends StatelessWidget {
   }
 }
 
-class SectionTitle extends StatelessWidget {
+class SectionHeader extends StatelessWidget {
   final String title;
   final String subtitle;
 
-  const SectionTitle({
+  const SectionHeader({
     super.key,
     required this.title,
     required this.subtitle,
@@ -307,25 +318,31 @@ class SectionTitle extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            fontSize: 18,
+            fontSize: 17,
             fontWeight: FontWeight.bold,
             color: darkOlive,
           ),
         ),
-        Text(subtitle, style: const TextStyle(fontSize: 11, color: olive)),
+        Text(
+          subtitle,
+          style: const TextStyle(
+            fontSize: 11,
+            color: olive,
+          ),
+        ),
       ],
     );
   }
 }
 
-class SummaryCard extends StatelessWidget {
+class DashboardCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String value;
   final String subtitle;
   final Color color;
 
-  const SummaryCard({
+  const DashboardCard({
     super.key,
     required this.icon,
     required this.title,
@@ -340,37 +357,49 @@ class SummaryCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(22),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: darkOlive, size: 25),
+          Icon(icon, size: 26, color: darkOlive),
           const SizedBox(height: 14),
-          Text(title, style: const TextStyle(color: darkOlive, fontSize: 13)),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 13,
+              color: darkOlive,
+            ),
+          ),
           const SizedBox(height: 5),
           Text(
             value,
             style: const TextStyle(
-              color: darkOlive,
               fontSize: 18,
               fontWeight: FontWeight.bold,
+              color: darkOlive,
             ),
           ),
           const SizedBox(height: 5),
-          Text(subtitle, style: const TextStyle(color: olive, fontSize: 11)),
+          Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 11,
+              color: olive,
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-class ReminderTile extends StatelessWidget {
+class ReminderCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
 
-  const ReminderTile({
+  const ReminderCard({
     super.key,
     required this.icon,
     required this.title,
@@ -381,9 +410,9 @@ class ReminderTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(15),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: lightCard,
         borderRadius: BorderRadius.circular(18),
       ),
       child: Row(
@@ -402,12 +431,17 @@ class ReminderTile extends StatelessWidget {
                   style: const TextStyle(
                     color: darkOlive,
                     fontWeight: FontWeight.bold,
+                    fontSize: 14,
                   ),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 5),
                 Text(
                   subtitle,
-                  style: const TextStyle(color: olive, fontSize: 11),
+                  style: const TextStyle(
+                    color: olive,
+                    fontSize: 11,
+                    height: 1.6,
+                  ),
                 ),
               ],
             ),
@@ -418,16 +452,56 @@ class ReminderTile extends StatelessWidget {
   }
 }
 
+class MotivationCard extends StatelessWidget {
+  const MotivationCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: softGreen,
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.favorite_outline, color: darkOlive, size: 28),
+          SizedBox(height: 10),
+          Text(
+            'یادت باشه',
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+              color: darkOlive,
+            ),
+          ),
+          SizedBox(height: 8),
+          Text(
+            'لازم نیست کامل باشی؛ فقط کافیه هر روز کمی برای سلامتی خودت تلاش کنی.',
+            style: TextStyle(
+              color: darkOlive,
+              height: 1.8,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ---------------- WORKOUT ----------------
+
 class WorkoutPage extends StatelessWidget {
   const WorkoutPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SimpleSectionPage(
+    return const ContentPage(
       title: 'ورزش',
       description: 'بدنت رو با حرکت‌های کوچیک قوی‌تر کن.',
       icon: Icons.fitness_center,
-      items: const [
+      items: [
         'تمرین‌های روزانه',
         'ورزش بدون تجهیزات',
         'تمرین قدرتی',
@@ -438,16 +512,18 @@ class WorkoutPage extends StatelessWidget {
   }
 }
 
+// ---------------- NUTRITION ----------------
+
 class NutritionPage extends StatelessWidget {
   const NutritionPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SimpleSectionPage(
+    return const ContentPage(
       title: 'تغذیه سالم',
       description: 'انتخاب‌های بهتر، انرژی بیشتر.',
       icon: Icons.restaurant_menu,
-      items: const [
+      items: [
         'صبحانه سالم',
         'ناهار متعادل',
         'شام سبک',
@@ -458,16 +534,18 @@ class NutritionPage extends StatelessWidget {
   }
 }
 
+// ---------------- HABITS ----------------
+
 class HabitsPage extends StatelessWidget {
   const HabitsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SimpleSectionPage(
+    return const ContentPage(
       title: 'عادت‌های سالم',
       description: 'هر روز یک قدم به سبک زندگی بهتر نزدیک شو.',
       icon: Icons.check_circle_outline,
-      items: const [
+      items: [
         'آب خوردن',
         'پیاده‌روی',
         'خواب منظم',
@@ -478,16 +556,18 @@ class HabitsPage extends StatelessWidget {
   }
 }
 
+// ---------------- PROFILE ----------------
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return SimpleSectionPage(
+    return const ContentPage(
       title: 'پروفایل من',
       description: 'مسیر سلامتی تو، با انتخاب‌های خودت.',
       icon: Icons.person_outline,
-      items: const [
+      items: [
         'اطلاعات شخصی',
         'اهداف سلامتی',
         'گزارش پیشرفت',
@@ -498,13 +578,15 @@ class ProfilePage extends StatelessWidget {
   }
 }
 
-class SimpleSectionPage extends StatelessWidget {
+// ---------------- GENERIC CONTENT PAGE ----------------
+
+class ContentPage extends StatelessWidget {
   final String title;
   final String description;
   final IconData icon;
   final List<String> items;
 
-  const SimpleSectionPage({
+  const ContentPage({
     super.key,
     required this.title,
     required this.description,
@@ -514,53 +596,57 @@ class SimpleSectionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
+    return ListView(
       padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 12),
-          Icon(icon, size: 42, color: olive),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: const TextStyle(
-              fontSize: 25,
-              fontWeight: FontWeight.bold,
-              color: darkOlive,
-            ),
+      children: [
+        const SizedBox(height: 12),
+        Icon(icon, size: 44, color: olive),
+        const SizedBox(height: 14),
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 25,
+            fontWeight: FontWeight.bold,
+            color: darkOlive,
           ),
-          const SizedBox(height: 8),
-          Text(description, style: const TextStyle(color: olive, fontSize: 14)),
-          const SizedBox(height: 24),
-          ...items.map(
-            (item) => Container(
-              margin: const EdgeInsets.only(bottom: 12),
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.circle_outlined, color: olive, size: 22),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      item,
-                      style: const TextStyle(
-                        color: darkOlive,
-                        fontSize: 15,
-                      ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          description,
+          style: const TextStyle(
+            color: olive,
+            fontSize: 14,
+            height: 1.7,
+          ),
+        ),
+        const SizedBox(height: 24),
+        ...items.map(
+          (item) => Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: lightCard,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.circle_outlined, color: olive, size: 22),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    item,
+                    style: const TextStyle(
+                      color: darkOlive,
+                      fontSize: 15,
                     ),
                   ),
-                  const Icon(Icons.chevron_left, color: olive),
-                ],
-              ),
+                ),
+                const Icon(Icons.chevron_left, color: olive),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
